@@ -79,3 +79,18 @@ html:has(dialog[open]) {overflow:hidden}
 @media(max-width:1000px){
   .hero .actions .button {white-space:nowrap;gap:6px}
 }
+
+.model {aspect-ratio:1.12;isolation:isolate;overflow:hidden}
+.model:before {display:none}
+.model:focus:not(:focus-visible){outline:none}
+.model:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.showroom[data-scene=film] .model {background:linear-gradient(#0e121845,#15162188),url(assets/office.webp) center/cover}
+.showroom[data-scene=atlas] .model {background:radial-gradient(ellipse,#16374b,transparent 71%);mask-image:linear-gradient(transparent,#000 6%,#000 85%,transparent)}
+.showroom[data-scene=earth] .model {background:radial-gradient(closest-side,#0b4271,#101113)}
+.model-controls {margin-top:10px;gap:14px}
+#spin{font:16px Arial;min-width:44px;color:#f5f6ef}
+.scene-caption{min-height:24px;text-align:center;font-size:12px;color:#adb4c1;margin-top:8px}
+.scene-caption a{text-decoration:underline}
+@media(min-width:1001px){.hero-grid{gap:32px}.showroom{margin-top:10px}}
+@media(max-width:720px){.model-controls{margin-top:2px}.scene-caption{margin-top:4px;min-height:17px}.hero-grid{gap:14px}}
+@media(max-width:370px){.choices button{padding-inline:7px}.model-controls{gap:4px}}

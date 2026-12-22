@@ -12,100 +12,92 @@
   }));
   filmModal.addEventListener('close', () => film.pause());
 
-  const model = document.querySelector('#model');
-  const poster = model.querySelector('img');
-  const reset = document.querySelector('#reset-model');
-  const note = document.querySelector('#model-note');
-  const choices = document.querySelectorAll('[data-machine]');
-  const names = {retro: 'Ретрокомпьютер с графиком, сервер и клавиатура', film: 'Рабочее место из видео с порталом клиники на экране'};
-  let name = 'retro', angle = 0, tilt = 0, drag, viewer, frame, failed = false;
-  function showPoster() {
-    poster.src = name === 'retro' ? 'assets/station.webp' : 'assets/desk.webp';
-    poster.alt = names[name];
-    poster.hidden = false;
-    const canvas = model.querySelector('canvas');
-    if (canvas) canvas.hidden = true;
+  const node=document.querySelector('#model'),panel=node.parentNode;
+  const spin=document.querySelector('#spin'),note=document.querySelector('#model-note');
+  const choices=document.querySelectorAll('[data-machine]');
+  const names={film:'Рабочее место',earth:'NASA Earth Observatory · Black Marble 2016',atlas:'Атлас тела'};
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let playing=!reduced.matches,visible=true,ready=false,drag,frame,last=0;
+  let scene='film',angle=0,tilt=0,phase=-.68,revision=0;
+  const engine=new Promise((ok,no)=>{
+    const script=document.createElement('script');
+    script.src='assets/viewer.js';script.onerror=no;
+    script.onload=()=>ok(window.createStudio(node));document.head.append(script);
+  });
+  let viewer;
+  function toggle(value){
+    playing=value;
+    spin.textContent=playing?'Ⅱ':'▶';
+    spin.setAttribute('aria-label',playing?'Остановить вращение':'Запустить вращение');
+    schedule();
   }
-  function load() {
-    return new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.onload = () => resolve(window.createStudio(model));
-      script.onerror = reject;
-      script.src = 'assets/viewer.js';
-      document.head.append(script);
-    });
-  }
-  function fallback() {
-    failed = true;
-    showPoster();
-    note.hidden = false;
-    note.textContent = 'Режим просмотра';
-    reset.hidden = true;
-    model.removeAttribute('tabindex');
-    model.style.cursor = 'default';
-    model.setAttribute('aria-label', names[name]);
-  }
-  function paint() {
+  function schedule(){
     cancelAnimationFrame(frame);
-    if (failed) return fallback();
-    frame = requestAnimationFrame(async () => {
-      const dirty = Math.abs(angle) + Math.abs(tilt) > .001;
-      note.hidden = dirty;
-      reset.hidden = !dirty;
-      if (!dirty && name === 'retro') return showPoster();
-      try {
-        if (!viewer) {
-          note.textContent = 'Загрузка 3D…';
-          viewer = load();
-        }
-        const render = await viewer;
-        const state = [name, angle, tilt];
-        await render(...state);
-        if (state[0] !== name || state[1] !== angle || state[2] !== tilt || (name === 'retro' && !angle && !tilt)) return;
-        poster.hidden = true;
-        model.querySelector('canvas').hidden = false;
-        note.textContent = '↔ Вращайте модель';
-      } catch (error) {
-        console.warn('3D unavailable', error);
-        fallback();
-      }
-    });
+    if(ready&&visible&&!document.hidden&&!document.querySelector('dialog[open]'))frame=requestAnimationFrame(draw);
   }
-  function restore() {
-    angle = tilt = 0;
-    note.textContent = '↔ Вращайте модель';
-    showPoster();
-    paint();
+  function draw(now){
+    const dt=Math.min(.07,(now-last)/1000);
+    if(playing&&!drag&&now-last<32){frame=requestAnimationFrame(draw);return;}
+    last=now;
+    if(playing&&!drag)phase+=dt*(scene==='film'?.34:.24);
+    const yaw=angle+(scene==='film'?.48*Math.sin(phase):phase);
+    viewer.draw(yaw,tilt);
+    if(playing&&!drag)schedule();
   }
-  for (const choice of choices) choice.addEventListener('click', () => {
-    name = choice.dataset.machine;
-    choices.forEach(b => b.setAttribute('aria-pressed', b === choice));
-    restore();
-  });
-  reset.addEventListener('click', () => {restore();model.focus({preventScroll:true});});
-  function turn(dx, dy) {
-    angle += dx;
-    tilt = Math.max(-.25, Math.min(.81, tilt + dy));
-    paint();
+  function reset(){
+    angle=tilt=0;phase=scene==='film'?-.68:scene==='atlas'?-.36:.24;
+    schedule();
   }
-  model.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.button !== 0 || failed) return;
-    model.setPointerCapture(e.pointerId);
-    drag = {x:e.clientX, y:e.clientY};
-  });
-  model.addEventListener('pointermove', e => {
-    if (!drag || !e.isPrimary) return;
-    const k = 5 / model.clientWidth;
-    turn((drag.x - e.clientX)*k, (e.clientY - drag.y)*k*.5);
-    drag = {x:e.clientX, y:e.clientY};
-  });
-  model.addEventListener('lostpointercapture', () => {drag = null;});
-  model.addEventListener('keydown', e => {
-    const delta = {ArrowRight:[-.24,0],ArrowLeft:[.24,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];
-    if (delta) turn(...delta);
-    else if (e.key === 'Home') restore();
-    else return;
+  async function select(name){
+    const id=++revision;
+    scene=panel.dataset.scene=name;
+    node.setAttribute('aria-label',names[name]+'. Вращайте мышью или стрелками. Home возвращает исходный вид.');
+    ready=false;cancelAnimationFrame(frame);
+    reset();
+    choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.machine===name)));
+    note.nextElementSibling.hidden=name!=='atlas';
+    note.textContent='Загрузка…';
+    node.style.backgroundImage='url(assets/'+name+'-preview.webp)';
+    node.style.backgroundSize='cover';
+    if(node.querySelector('canvas'))node.querySelector('canvas').hidden=true;
+    try{
+      viewer=await engine;
+      if(id!==revision)return;
+      await viewer.select(name,id);
+      if(id!==revision)return;
+      node.querySelector('canvas').hidden=false;
+      node.style.backgroundImage='';
+      ready=true;spin.disabled=false;
+      note.textContent=name==='film'?'Перетащите, чтобы повернуть':names[name];
+      schedule();
+    }catch(error){
+      if(id!==revision)return;
+      console.warn(error);spin.disabled=true;note.textContent=names[name];
+    }
+  }
+  choices.forEach(b=>b.onclick=()=>select(b.dataset.machine));
+  spin.onclick=()=>toggle(!playing);
+  function turn(dx,dy){
+    angle+=dx;tilt=Math.min(.55,Math.max(-.17,tilt+dy));schedule();
+  }
+  node.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    node.setPointerCapture(e.pointerId);drag=e;
+  };
+  node.onpointermove=e=>{
+    if(!drag||!e.isPrimary)return;
+    turn((drag.clientX-e.clientX)*4/node.clientWidth,(e.clientY-drag.clientY)*1.5/node.clientHeight);drag=e;
+  };
+  node.onlostpointercapture=()=>{drag=null;schedule()};
+  node.onkeydown=e=>{
+    const d={ArrowLeft:[.2,0],ArrowRight:[-.2,0],ArrowUp:[0,.09],ArrowDown:[0,-.09]}[e.key];
+    if(d)turn(...d);else if(e.key==='Home')reset();else return;
     e.preventDefault();
-  });
-  window.addEventListener('resize', () => {if(viewer) paint();});
+  };
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(node);
+  new ResizeObserver(schedule).observe(node);
+  new MutationObserver(schedule).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+  document.addEventListener('visibilitychange',schedule);
+  reduced.onchange=()=>toggle(!reduced.matches);
+  toggle(playing);select('film');
 })();

@@ -21,17 +21,15 @@
 <a class="button light" href="#cases">Проекты ↓</a>
 </div>
 </div>
-<div class="showroom">
-<div class="model" id="model" role="group" tabindex="0" aria-label="3D-модель компьютера. Поверните перетаскиванием или стрелками. Home возвращает исходный вид.">
-<img class="poster" src="assets/station.webp" width="1000" height="920" fetchpriority="high" alt="Синий ретрокомпьютер с графиком, сервер и клавиатура">
-</div>
+<div class="showroom" data-scene="film">
+<div class="model" id="model" tabindex="0" role="group" aria-label="Рабочее место. Вращение мышью и стрелками, Home для сброса."></div>
 <div class="model-controls">
-<div class="choices" role="group" aria-label="Выбор 3D-модели">
-<button data-machine="retro" aria-pressed="true">Ретро</button><button data-machine="film" aria-pressed="false">Из ролика</button>
+<div class="choices" role="group" aria-label="Сцены">
+<button data-machine="film" aria-pressed="true">Кабинет</button><button data-machine="earth" aria-pressed="false">Земля</button><button data-machine="atlas" aria-pressed="false">Атлас</button>
 </div>
-<span id="model-note" role="status">↔ Вращайте модель</span>
-<button id="reset-model" hidden>↺ Сбросить</button>
+<button id="spin" aria-label="Остановить вращение">Ⅱ</button>
 </div>
+<div class="scene-caption"><span role="status" id="model-note">Загрузка…</span> <a href="assets/atlas-credits.txt" hidden target="_blank" rel="noopener">Авторы модели ↗</a></div>
 </div>
 </div>
 <p class="hero-statement">Понимаю весь путь данных: от первичной системы через ETL и хранилище до показателя на экране. Проверяю полноту и корректность на каждом этапе.</p>
