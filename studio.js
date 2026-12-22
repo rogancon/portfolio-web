@@ -1,0 +1,111 @@
+(() => {
+  const filmModal = document.querySelector('#film-modal');
+  const film = document.querySelector('#film');
+  const captions = film.querySelector('track');
+  document.querySelectorAll('[data-film]').forEach(button => button.addEventListener('click', () => {
+    filmModal.showModal();
+    if (!film.src) {
+      captions.src = location.protocol === 'file:' ? 'data:text/vtt;base64,V0VCVlRUCgowMDowMC41MzAgLS0+IDAwOjAyLjUyMArQktGB0LXQvCDQv9GA0LjQstC10YIhINCc0LXQvdGPINC30L7QstGD0YIg0JzQsNGC0LLQtdC5LgoKMDA6MDIuNTgwIC0tPiAwMDowMy44ODAK0K8gQkkt0LjQvdC20LXQvdC10YAuCgowMDowMy45NDAgLS0+IDAwOjA2LjM5MArQodC10LPQvtC00L3RjyDRhdC+0YfRgyDQv9C+0LrQsNC30LDRgtGMINCy0LDQvArQsNC90LDQu9C40YLQuNGH0LXRgdC60YPRjiDQv9C70LDRgtGE0L7RgNC80YMsCgowMDowNi40NTAgLS0+IDAwOjEwLjY2MArQutC+0YLQvtGA0YPRjiDRjyDRgNCw0LfRgNCw0LHQvtGC0LDQuyDQtNC70Y8g0LzQtdC20LTRg9C90LDRgNC+0LTQvdC+0LkK0YHQtdGC0Lgg0LrQu9C40L3QuNC6INCyINGH0LXRgtGL0YDRkdGFINGB0YLRgNCw0L3QsNGFLgoKMDA6MTAuNzIwIC0tPiAwMDoxMi44MTAK0JTQsNCy0LDQudGC0LUg0L/RgNC10LTRgdGC0LDQstC40Lwg0YHQuNGC0YPQsNGG0LjRji4KCjAwOjEyLjg3MCAtLT4gMDA6MTUuNDkwCtCS0Ysg0YDRg9C60L7QstC+0LTQuNGC0LUg0YHQtdGC0YzRjiDQutC70LjQvdC40LoK0Lgg0YXQvtGC0LjRgtC1INC/0L7QvdGP0YLRjCwKCjAwOjE1LjU1MCAtLT4gMDA6MTguNzgwCtC90LDRgdC60L7Qu9GM0LrQviDRjdGE0YTQtdC60YLQuNCy0L3QviDRgNCw0LHQvtGC0LDQtdGCCtCy0LDRiCDQutC+0L3RgtCw0LrRgi3RhtC10L3RgtGALgoKMDA6MTguODQwIC0tPiAwMDoyMC43MzAK0KHQutC+0LvRjNC60L4g0L7QsdGA0LDRidC10L3QuNC5INC/0L7RgdGC0YPQv9C40LvQvj8KCjAwOjIwLjc5MCAtLT4gMDA6MjIuMjYwCtCa0LDQuiDQvNC10L3Rj9C10YLRgdGPINC90LDQs9GA0YPQt9C60LA/CgowMDoyMi4zMjAgLS0+IDAwOjI0LjY3MArQlNC+0YHRgtCw0YLQvtGH0L3QviDQu9C4INGB0L7RgtGA0YPQtNC90LjQutC+0LIg0LIg0YHQvNC10L3QtT8KCjAwOjI0LjczMCAtLT4gMDA6MjguNTQwCtCU0LvRjyDQvtGC0LLQtdGC0LAg0L3QsCDRjdGC0Lgg0LLQvtC/0YDQvtGB0Ysg0LLQsNC8INC00L7RgdGC0LDRgtC+0YfQvdC+CtC+0YLQutGA0YvRgtGMINC60L7RgNC/0L7RgNCw0YLQuNCy0L3Ri9C5INC/0L7RgNGC0LDQuwoKMDA6MjguNjAwIC0tPiAwMDozMC42MzAK0Lgg0LLRi9Cx0YDQsNGC0Ywg0L3QtdC+0LHRhdC+0LTQuNC80YvQuSDQvtGC0YfRkdGCLgoKMDA6MzAuNjkwIC0tPiAwMDozNC44MjAK0JjQvNC10L3QvdC+INGC0LDQutC+0Lkg0LjQvdGB0YLRgNGD0LzQtdC90YIg0LTQu9GPINC/0YDQuNC90Y/RgtC40Y8K0YPQv9GA0LDQstC70LXQvdGH0LXRgdC60LjRhSDRgNC10YjQtdC90LjQuSDRjyDQuCDRgdC+0LfQtNCw0LsuCgowMDozNC44ODAgLS0+IDAwOjM4LjA4MArQndC+INC00LDQstCw0LnRgtC1INC/0L7RgdC80L7RgtGA0LjQvCwK0YfRgtC+INGB0YLQvtC40YIg0LfQsCDRjdGC0LjQvNC4INGG0LjRhNGA0LDQvNC4LgoKMDA6MzguMTQwIC0tPiAwMDo0MS40NTAK0JIg0L7RgdC90L7QstC1INC/0LvQsNGC0YTQvtGA0LzRiyDQu9C10LbQuNGCCtC60L7RgNC/0L7RgNCw0YLQuNCy0L3QvtC1INGF0YDQsNC90LjQu9C40YnQtSDQtNCw0L3QvdGL0YUuCgowMDo0MS41MTAgLS0+IDAwOjQ1LjA1MArQodC10LPQvtC00L3RjyDQvtC90L4g0L7QsdGK0LXQtNC40L3Rj9C10YIg0LTQsNC90L3Ri9C1CtC40Lcg0YjQtdGB0YLQuCDRgNCw0LfQu9C40YfQvdGL0YUg0LjRgdGC0L7Rh9C90LjQutC+0LIuCgowMDo0NS4xMTAgLS0+IDAwOjQ4LjczMArQn9GA0Lgg0Y3RgtC+0Lwg0LDRgNGF0LjRgtC10LrRgtGD0YDQsCDQv9C+0LfQstC+0LvRj9C10YIK0L/QvtC00LrQu9GO0YfQsNGC0Ywg0L3QvtCy0YvQtSDRgdC40YHRgtC10LzRiwoKMDA6NDguNzkwIC0tPiAwMDo1MC44NDAK0L/QviDQvNC10YDQtSDRgNCw0LfQstC40YLQuNGPINCx0LjQt9C90LXRgdCwLgoKMDA6NTAuOTAwIC0tPiAwMDo1NC42MjAK0J/RgNC10LbQtNC1INGH0LXQvCDQv9C+0L/QsNGB0YLRjCDQsiDQvtGC0YfRkdGCLCDQtNCw0L3QvdGL0LUK0L/RgNC+0YXQvtC00Y/RgiDQvdC10YHQutC+0LvRjNC60L4g0Y3RgtCw0L/QvtCyINC+0LHRgNCw0LHQvtGC0LrQuC4KCjAwOjU0LjY4MCAtLT4gMDA6NTguMDQwCtCh0L3QsNGH0LDQu9CwINC80Ysg0YHQvtGF0YDQsNC90Y/QtdC8INC40YHRhdC+0LTQvdGL0LUg0LfQsNC/0LjRgdC4CtC4INC40YHRgtC+0YDQuNGOINC40LfQvNC10L3QtdC90LjQuS4KCjAwOjU4LjEwMCAtLT4gMDE6MDEuMDIwCtCX0LDRgtC10Lwg0L/RgNC40LLQvtC00LjQvCDQtNCw0L3QvdGL0LUK0Log0LXQtNC40L3QvtC80YMg0YTQvtGA0LzQsNGC0YMsCgowMTowMS4wODAgLS0+IDAxOjAyLjgyMArRgdCy0Y/Qt9GL0LLQsNC10Lwg0LjRhSDQvNC10LbQtNGDINGB0L7QsdC+0LkKCjAxOjAyLjg4MCAtLT4gMDE6MDYuMjIwCtC4INGE0L7RgNC80LjRgNGD0LXQvCDQsNC90LDQu9C40YLQuNGH0LXRgdC60LjQtSDQstC40YLRgNC40L3RiwrQsiBDbGlja0hvdXNlLgoKMDE6MDYuMjgwIC0tPiAwMTowOS42OTAK0JLRgdC10Lwg0Y3RgtC40Lwg0L/RgNC+0YbQtdGB0YHQvtC8INGD0L/RgNCw0LLQu9GP0LXRggpBcGFjaGUgQWlyZmxvdy4KCjAxOjA5Ljc1MCAtLT4gMDE6MTIuNTMwCtCd0L4g0L3QsNGB0LrQvtC70YzQutC+INC80Ysg0LzQvtC20LXQvArQtNC+0LLQtdGA0Y/RgtGMINGN0YLQuNC8INC00LDQvdC90YvQvD8KCjAxOjEyLjU5MCAtLT4gMDE6MTQuNDQwCtCS0LXRgNC90ZHQvNGB0Y8g0Log0L3QsNGI0LXQvNGDINC/0YDQuNC80LXRgNGDLgoKMDE6MTQuNTAwIC0tPiAwMToxOC4yNDAK0JTQvtC/0YPRgdGC0LjQvCwg0LzRiyDQvtCx0L3QsNGA0YPQttC40LvQuCDRgNCw0YHRhdC+0LbQtNC10L3QuNC1CtC80LXQttC00YMg0L7RgtGH0ZHRgtC+0Lwg0Lgg0JHQuNGC0YDQuNC60YHQvtC8LgoKMDE6MTguMzAwIC0tPiAwMToyMC41NzAK0JHQu9Cw0LPQvtC00LDRgNGPINGC0L7QvNGDLCDQutCw0Log0Y8g0YHQv9GA0L7QtdC60YLQuNGA0L7QstCw0LsK0YXRgNCw0L3QuNC70LjRidC1LAoKMDE6MjAuNjMwIC0tPiAwMToyNC4zMzAK0LzRiyDQvNC+0LbQtdC8INC/0YDQvtC50YLQuCDQstC10YHRjCDQv9GD0YLRjArQsiDQvtCx0YDQsNGC0L3QvtC8INC90LDQv9GA0LDQstC70LXQvdC40LguCgowMToyNC4zOTAgLS0+IDAxOjI3LjY3MArQntGCINC60L7QvdC60YDQtdGC0L3QvtCz0L4g0L/QvtC60LDQt9Cw0YLQtdC70Y8g0LIg0L7RgtGH0ZHRgtC1CtC00L4g0LjRgdGF0L7QtNC90L7QuSDQt9Cw0L/QuNGB0LgKCjAxOjI3LjczMCAtLT4gMDE6MzAuMDQwCtC4INC40YHRgtC+0YDQuNC4INC10ZEg0LjQt9C80LXQvdC10L3QuNC5LgoKMDE6MzAuMTAwIC0tPiAwMTozMS43MDAK0Jgg0LLQvtGCINC80Ysg0LLQuNC00LjQvCDQv9GA0LjRh9C40L3Rgy4KCjAxOjMxLjc2MCAtLT4gMDE6MzQuMDAwCtCe0LHRgNCw0YnQtdC90LjQtSDQsdGL0LvQviDQvtGC0LzQtdGH0LXQvdC+INC60LDQuiDQtNGD0LHQu9GMCgowMTozNC4wNjAgLS0+IDAxOjM3LjA4MArQuCDQv9C+0Y3RgtC+0LzRgyDQvdC1INC/0L7Qv9Cw0LvQvgrQsiDQuNGC0L7Qs9C+0LLRi9C5INGA0LDRgdGH0ZHRgi4KCjAxOjM3LjE0MCAtLT4gMDE6NDEuNDIwCtCS0YHRjiDQuNC90YTRgNCw0YHRgtGA0YPQutGC0YPRgNGDINGPINGA0LDQt9Cy0LXRgNC90YPQuwrQvdCwINCy0YvQtNC10LvQtdC90L3QvtC8INGE0LjQt9C40YfQtdGB0LrQvtC8INGB0LXRgNCy0LXRgNC1IEhldHpuZXIsCgowMTo0MS40ODAgLS0+IDAxOjQ0LjUyMArQuNGB0L/QvtC70YzQt9GD0Y8gUHJveG1veArQuCDQvtGC0LrRgNGL0YLRi9C5INGB0YLQtdC6INGC0LXRhdC90L7Qu9C+0LPQuNC5LgoKMDE6NDQuNTgwIC0tPiAwMTo0OC4wNDAK0K3RgtC+INC/0L7Qt9Cy0L7Qu9GP0LXRgiDQvdCw0Lwg0YHQvtGF0YDQsNC90Y/RgtGMINC60L7QvdGC0YDQvtC70YwK0L3QsNC0INC40L3RhNGA0LDRgdGC0YDRg9C60YLRg9GA0L7QuQoKMDE6NDguMTAwIC0tPiAwMTo1MS4yNTAK0Lgg0YHQvdC40LbQsNGC0Ywg0LfQsNCy0LjRgdC40LzQvtGB0YLRjArQvtGCINC60L7QvdC60YDQtdGC0L3QvtCz0L4g0L/QvtGB0YLQsNCy0YnQuNC60LAuCgowMTo1MS4zMTAgLS0+IDAxOjUyLjU1MArQmCDRgdCw0LzQvtC1INC40L3RgtC10YDQtdGB0L3QvtC1LgoKMDE6NTIuNjEwIC0tPiAwMTo1Ni42ODAK0JLQvtC30LzQvtC20L3QvtGB0YLQuCDQv9C70LDRgtGE0L7RgNC80Ysg0LTQsNC70LXQutC+INCy0YvRhdC+0LTRj9GCCtC30LAg0YDQsNC80LrQuCDQutC70LDRgdGB0LjRh9C10YHQutC+0LkgQkkt0LDQvdCw0LvQuNGC0LjQutC4LgoKMDE6NTYuNzQwIC0tPiAwMjowMC45NDAK0KHQtdCz0L7QtNC90Y8g0L3QsCDQvtGB0L3QvtCy0LUg0LzQvtC40YUg0LLQuNGC0YDQuNC9CtC80LXQvdC10LTQttC10YDRiyDRgdCw0LzQvtGB0YLQvtGP0YLQtdC70YzQvdC+INGB0L7Qt9C00LDRjtGCCgowMjowMS4wMDAgLS0+IDAyOjAzLjA4MArQv9GA0LjQu9C+0LbQtdC90LjRjyDRgSDQv9C+0LzQvtGJ0YzRjiDQmNCYLdCw0LPQtdC90YLQvtCyLgoKMDI6MDMuMTQwIC0tPiAwMjowNS4wNzAK0JAg0YHQsNC80Lgg0LDQs9C10L3RgtGLINC80L7Qs9GD0YIg0YDQsNCx0L7RgtCw0YLRjAoKMDI6MDUuMTMwIC0tPiAwMjowOC4xMjAK0YEg0YPQttC1INC+0YfQuNGJ0LXQvdC90YvQvNC4CtC4INC/0L7QtNCz0L7RgtC+0LLQu9C10L3QvdGL0LzQuCDQtNCw0L3QvdGL0LzQuC4KCjAyOjA4LjE4MCAtLT4gMDI6MTEuMjQwCtCf0LXRgNC10LQg0LLQsNC80Lgg0LXRidGRINC+0LTQvdCwINC90LDRiNCwINGA0LDQt9GA0LDQsdC+0YLQutCwIOKAlCBDRFMuCgowMjoxMS4zMDAgLS0+IDAyOjE0LjUwMArQodC10LnRh9Cw0YEg0LzRiyDRgtC10YHRgtC40YDRg9C10Lwg0LXRkQrQsiDQvtC00L3QvtC8INC40Lcg0LzQtdC00YbQtdC90YLRgNC+0LIKCjAyOjE0LjU2MCAtLT4gMDI6MTcuODIwCtC4INCyINC/0LXRgNGB0L/QtdC60YLQuNCy0LUg0L/Qu9Cw0L3QuNGA0YPQtdC8CtC30LDQvNC10L3QuNGC0Ywg0LXRjiDQkdC40YLRgNC40LrRgS4KCjAyOjE3Ljg4MCAtLT4gMDI6MjEuMzIwCtCc0L7RjyDQt9Cw0LTQsNGH0LAg0LrQsNC6IEJJLdC40L3QttC10L3QtdGA0LAg4oCUCtGB0LTQtdC70LDRgtGMINGC0LDQuiwg0YfRgtC+0LHRiyDQsdC40LfQvdC10YEKCjAyOjIxLjM4MCAtLT4gMDI6MjUuNzEwCtC80L7QsyDQv9GA0LjQvdC40LzQsNGC0Ywg0YDQtdGI0LXQvdC40Y8g0L3QsCDQvtGB0L3QvtCy0LUg0LTQsNC90L3Ri9GFLArQutC+0YLQvtGA0YvQvCDQvNC+0LbQvdC+INC00L7QstC10YDRj9GC0YwuCg==' : captions.dataset.src;
+      film.src = 'assets/film/platform.mp4';
+    }
+    film.play().catch(() => { /* Keep native controls available if playback requires a second tap. */ });
+  }));
+  filmModal.addEventListener('close', () => film.pause());
+
+  const model = document.querySelector('#model');
+  const poster = model.querySelector('img');
+  const reset = document.querySelector('#reset-model');
+  const note = document.querySelector('#model-note');
+  const choices = document.querySelectorAll('[data-machine]');
+  const names = {retro: 'Ретрокомпьютер с графиком, сервер и клавиатура', film: 'Рабочее место из видео с порталом клиники на экране'};
+  let name = 'retro', angle = 0, tilt = 0, drag, viewer, frame, failed = false;
+  function showPoster() {
+    poster.src = name === 'retro' ? 'assets/station.webp' : 'assets/desk.webp';
+    poster.alt = names[name];
+    poster.hidden = false;
+    const canvas = model.querySelector('canvas');
+    if (canvas) canvas.hidden = true;
+  }
+  function load() {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.onload = () => resolve(window.createStudio(model));
+      script.onerror = reject;
+      script.src = 'assets/viewer.js';
+      document.head.append(script);
+    });
+  }
+  function fallback() {
+    failed = true;
+    showPoster();
+    note.hidden = false;
+    note.textContent = 'Режим просмотра';
+    reset.hidden = true;
+    model.removeAttribute('tabindex');
+    model.style.cursor = 'default';
+    model.setAttribute('aria-label', names[name]);
+  }
+  function paint() {
+    cancelAnimationFrame(frame);
+    if (failed) return fallback();
+    frame = requestAnimationFrame(async () => {
+      const dirty = Math.abs(angle) + Math.abs(tilt) > .001;
+      note.hidden = dirty;
+      reset.hidden = !dirty;
+      if (!dirty && name === 'retro') return showPoster();
+      try {
+        if (!viewer) {
+          note.textContent = 'Загрузка 3D…';
+          viewer = load();
+        }
+        const render = await viewer;
+        const state = [name, angle, tilt];
+        await render(...state);
+        if (state[0] !== name || state[1] !== angle || state[2] !== tilt || (name === 'retro' && !angle && !tilt)) return;
+        poster.hidden = true;
+        model.querySelector('canvas').hidden = false;
+        note.textContent = '↔ Вращайте модель';
+      } catch (error) {
+        console.warn('3D unavailable', error);
+        fallback();
+      }
+    });
+  }
+  function restore() {
+    angle = tilt = 0;
+    note.textContent = '↔ Вращайте модель';
+    showPoster();
+    paint();
+  }
+  for (const choice of choices) choice.addEventListener('click', () => {
+    name = choice.dataset.machine;
+    choices.forEach(b => b.setAttribute('aria-pressed', b === choice));
+    restore();
+  });
+  reset.addEventListener('click', () => {restore();model.focus({preventScroll:true});});
+  function turn(dx, dy) {
+    angle += dx;
+    tilt = Math.max(-.25, Math.min(.81, tilt + dy));
+    paint();
+  }
+  model.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0 || failed) return;
+    model.setPointerCapture(e.pointerId);
+    drag = {x:e.clientX, y:e.clientY};
+  });
+  model.addEventListener('pointermove', e => {
+    if (!drag || !e.isPrimary) return;
+    const k = 5 / model.clientWidth;
+    turn((drag.x - e.clientX)*k, (e.clientY - drag.y)*k*.5);
+    drag = {x:e.clientX, y:e.clientY};
+  });
+  model.addEventListener('lostpointercapture', () => {drag = null;});
+  model.addEventListener('keydown', e => {
+    const delta = {ArrowRight:[-.24,0],ArrowLeft:[.24,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];
+    if (delta) turn(...delta);
+    else if (e.key === 'Home') restore();
+    else return;
+    e.preventDefault();
+  });
+  window.addEventListener('resize', () => {if(viewer) paint();});
+})();
