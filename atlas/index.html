@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061523"><meta name="robots" content="noindex">
+<title>Атлас тела · Клиника Ратинова</title>
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-Bo5-KOX9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-R3Ja2to0.css">
+</head>
+<body>
+<header>
+ <a class="brand" target="_blank" rel="noopener" href="../cases/atlas.html"><img src="./logo.png" width="134" height="46" alt="Клиника Ратинова"></a>
+ <div class="brandtext">Атлас тела <span>3D</span></div>
+ <span class="space"></span>
+ <div class="sex" aria-label="Модель тела"><button id="female">Женщина</button><button id="male" aria-pressed="true">Мужчина</button></div>
+ <button id="tour" aria-label="3D-тур" title="3D-тур"></button>
+ <button id="guide" title="Справочник заболеваний" aria-label="Справочник заболеваний"><i data-i="book"></i><span>Справочник</span></button>
+ <a class="book" href="../cases/atlas.html">Портфолио <i data-i="arrow"></i></a>
+</header>
+<main>
+ <section class="nav" aria-label="Выбор области">
+  <div class="context" role="group" aria-label="Режим просмотра"><button id="profile">Наш профиль</button><button id="anatomy">Анатомия</button></div>
+  <h1>Где болит<span>?</span></h1>
+  <p class="lead">Выберите область на модели<br> или в списке</p>
+  <div class="tabs"><button id="back">Позвоночник</button><button id="front">Суставы</button></div>
+  <div id="zones"></div><button id="robot">Робототерапия <span>3D</span><i data-i="next"></i></button>
+ </section>
+ <div class="stage">
+  <div class="target"></div>
+  <div id="viewport" tabindex="0" role="group" aria-label="Анатомическая модель. Стрелками можно вращать, плюсом и минусом менять масштаб."></div>
+  <div id="marks"></div>
+  <div id="load" role="status">Загружаем модель…</div>
+  <div id="upper"></div>
+  <div id="patient-layers" role="group" aria-label="Слои модели на кушетке" hidden>
+   <button data-patient-layer="bones">Кости</button>
+   <button data-patient-layer="muscles">Мышцы</button>
+   <button data-patient-layer="shell">Силуэт</button>
+  </div>
+  <div id="tissue-hud" hidden>
+   <b></b><span>Кожа</span><span>Жировая ткань</span><span>Мышца</span>
+   <p></p><button id="outside">К насадке</button>
+  </div>
+  <div id="disc-tag" hidden><span></span></div>
+  <div class="tools">
+   <button id="minus" aria-label="Отдалить" title="Отдалить"><i data-i="minus"></i></button>
+   <button id="plus" aria-label="Приблизить" title="Приблизить"><i data-i="plus"></i></button>
+   <span></span>
+   <button id="spin" aria-label="Автовращение" title="Автовращение"><i data-i="spin"></i></button>
+   <button id="reset" aria-label="Исходный ракурс" title="Исходный ракурс"><i data-i="reset"></i></button>
+   <span></span>
+   <button id="layers" aria-label="Слои" title="Слои"><i data-i="layers"></i></button>
+  </div>
+  <div id="layerbox" hidden></div>
+  <span class="drag"><i data-i="drag"></i> Потяните, чтобы повернуть</span>
+ </div>
+ <section class="side" aria-label="Об области"><div id="detail"></div></section>
+</main>
+<footer><span>Учебная модель. Диагноз ставит врач.</span><a class="child-link" href="../kids/" target="_blank" rel="noopener">Детям · Мир Роби</a><button id="about"><i data-i="info"></i>О модели и источниках</button></footer>
+<dialog id="modal"><div class="dhead"><h2></h2><button aria-label="Закрыть" id="close"><i data-i="close"></i></button></div><div id="contents"></div></dialog>
+<noscript>Для просмотра 3D включите JavaScript. <a href="https://ratinovclinic.kz/zabolevaniya">Справочник заболеваний</a></noscript>
+</body></html>

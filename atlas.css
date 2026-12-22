@@ -188,3 +188,11 @@ body.case-page{--case-accent:#55e2d7;--edge:#b6e4ff24;--secondary:#aac4d4;--surf
 .case-page .site-header nav a:hover{color:var(--mint)}
 .works a:hover strong{color:var(--mint)}
 @media(max-width:720px){.hero .hero-bottom a{width:auto}.hero-bottom a{padding:10px 0}.story>h2{font-size:30px}.chapters button{font-size:12px;padding:7px 0}}
+#games{background:radial-gradient(ellipse at 82% 50%,#0d3147,transparent 58%),#061624}
+#games .works b{color:var(--mint)}
+.single .button.outline{color:#eafaff;border-color:#76adc6}
+@media(max-width:930px){.hero nav a[href="#games"]{display:flex}}
+@media(max-width:720px){.hero nav a[href="#games"]{font-size:12px}.hero .identity{font-size:13px}.hero nav{gap:9px}.hero .site-header{gap:5px}}
+@media(max-width:365px){.hero nav .button{display:none}.hero .identity{font-size:12px}}
+
+@media(max-width:1260px){.hero nav a[href="#lab"]{display:none}}
